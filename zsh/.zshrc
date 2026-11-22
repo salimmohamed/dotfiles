@@ -10,6 +10,7 @@ fi
 [[ -f "$ZDOTDIR/config/prompt.zsh" ]] && source "$ZDOTDIR/config/prompt.zsh"
 [[ -f "$ZDOTDIR/config/zoxide.zsh" ]] && source "$ZDOTDIR/config/zoxide.zsh"
 [[ -f "$ZDOTDIR/config/completion.zsh" ]] && source "$ZDOTDIR/config/completion.zsh"
+[[ -f ~/.t3/projects/copylast/copylast.plugin.zsh ]] && source ~/.t3/projects/copylast/copylast.plugin.zsh
 
 # Aliases (migrated from old ~/.zshrc)
 alias spyder-uninstall='rm -rf ~/.spyder-py3'
