@@ -3,4 +3,5 @@
 return {
 	["T3 Code (Beta)"] = ":t3_code:",
 	["Stremio Enhanced"] = ":stremio:",
+	["Grok Build"] = ":grok_bot:",
 }

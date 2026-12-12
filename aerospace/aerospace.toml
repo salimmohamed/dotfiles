@@ -233,6 +233,10 @@ run = 'move-node-to-workspace 2'
 if.app-id = 'company.thebrowser.Browser'
 run = 'move-node-to-workspace 2'
 
+[[on-window-detected]]
+if.app-id = 'com.ardia.browser'
+run = 'move-node-to-workspace 2'
+
 # Workspace 3: Notes/Media
 [[on-window-detected]]
 if.app-id = 'md.obsidian'
@@ -246,10 +250,6 @@ run = 'move-node-to-workspace S'
 # Workspace 4: Messaging
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'dev.vencord.vesktop'
 run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
@@ -270,10 +270,6 @@ run = 'move-node-to-workspace 4'
 
 [[on-window-detected]]
 if.app-id = 'com.philipyoungg.session'
-run = 'move-node-to-workspace 4'
-
-[[on-window-detected]]
-if.app-id = 'dev.vencord.vesktop'
 run = 'move-node-to-workspace 4'
 
 # Workspace C: Coding

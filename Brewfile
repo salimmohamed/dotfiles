@@ -101,7 +101,6 @@ brew "felixkratz/formulae/sketchybar"  # Status bar
 brew "felixkratz/formulae/borders"     # Window borders
 cask "alt-tab"                     # Windows-style alt-tab
 cask "hiddenbar"                   # Menu bar manager
-cask "alcove"                      # Dynamic Island for the notch
 cask "raycast"                     # Launcher
 
 # ========================================
@@ -145,7 +144,7 @@ cask "microsoft-auto-update"       # Office updater
 # ========================================
 # Applications - Browsers & Communication
 # ========================================
-cask "arc"                         # Browser
+cask "ardia"                       # Browser
 cask "google-chrome"               # Browser
 cask "slack"                       # Chat
 cask "discord"                     # Chat
