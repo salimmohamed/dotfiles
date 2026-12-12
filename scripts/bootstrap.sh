@@ -345,7 +345,7 @@ services() {
 # Open the apps that need Accessibility access so they prompt for it now
 launch_apps() {
     local app launched=false
-    for app in AeroSpace AltTab "Hidden Bar" Raycast Alcove; do
+    for app in AeroSpace AltTab "Hidden Bar" Raycast; do
         [[ -d "/Applications/$app.app" ]] || continue
         pgrep -fq "/Applications/$app.app/" && continue
         run open -g -a "$app" && print_success "Opened $app"
