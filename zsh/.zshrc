@@ -17,7 +17,6 @@ alias spyder-uninstall='rm -rf ~/.spyder-py3'
 
 # Tmux workflow
 alias tb='tmux-boot'
-alias rh='rehoboam'
 alias c='claude --dangerously-skip-permissions'
 restart-bars() {
   pkill -f "$HOME/.config/aerospace/follow-floats.sh" 2>/dev/null || true
