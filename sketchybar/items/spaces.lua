@@ -16,20 +16,8 @@ local space_colors = {
   ["S"] = colors.green,     -- spotify green
 }
 
--- Build icon strip from app names in a workspace
-local function get_icon_strip(app_list)
-  local icons = {}
-  for raw_app in app_list:gmatch("[^\r\n]+") do
-    local app = raw_app:match("^%s*(.-)%s*$") -- trim whitespace
-    if app ~= "" then
-      local icon = custom_icons[app] or app_icons[app] or app_icons["Default"] or ":default:"
-      table.insert(icons, icon)
-    end
-  end
-  if #icons == 0 then
-    return ""
-  end
-  return table.concat(icons, " ")
+local function get_icon(app)
+  return custom_icons[app] or app_icons[app] or app_icons["Default"] or ":default:"
 end
 
 -- Create space items
@@ -93,47 +81,46 @@ for _, i in ipairs(space_ids) do
   end)
 end
 
--- Update a single workspace's icon strip
-local function update_space(workspace_id, focused_workspace)
-  local space = spaces[workspace_id]
-  if not space then return end
+local function draw_space(workspace_id, icons, is_focused)
+  local has_windows = icons ~= nil
 
-  sbar.exec(
-    "aerospace list-windows --workspace " .. workspace_id .. " --format '%{app-name}'",
-    function(app_list)
-      local icon_strip = get_icon_strip(app_list)
-      local is_focused = (workspace_id == focused_workspace)
-      local has_windows = (icon_strip ~= "")
-
-      local should_draw = has_windows or is_focused
-      local display_label = has_windows and icon_strip or "—"
-
-      space:set({
-        drawing = should_draw,
-        icon = {
-          highlight = is_focused,
-          color = is_focused and space_colors[workspace_id] or colors.grey,
-        },
-        label = {
-          string = display_label,
-          highlight = is_focused,
-          color = is_focused and space_colors[workspace_id] or colors.grey,
-        },
-        background = {
-          color = is_focused and colors.bg1 or colors.transparent,
-        },
-      })
-    end
-  )
+  spaces[workspace_id]:set({
+    drawing = has_windows or is_focused,
+    icon = {
+      highlight = is_focused,
+      color = is_focused and space_colors[workspace_id] or colors.grey,
+    },
+    label = {
+      string = has_windows and table.concat(icons, " ") or "—",
+      highlight = is_focused,
+      color = is_focused and space_colors[workspace_id] or colors.grey,
+    },
+    background = {
+      color = is_focused and colors.bg1 or colors.transparent,
+    },
+  })
 end
 
--- Update all workspaces
+-- One query for every window, grouped here, instead of one aerospace call per workspace
+local function update_spaces(focused)
+  sbar.exec("aerospace list-windows --all --format '%{workspace}|%{app-name}'", function(windows)
+    local icons = {}
+    for workspace_id, app in windows:gmatch("([^|\r\n]+)|([^\r\n]+)") do
+      app = app:match("^%s*(.-)%s*$") -- trim whitespace
+      if app ~= "" then
+        icons[workspace_id] = icons[workspace_id] or {}
+        table.insert(icons[workspace_id], get_icon(app))
+      end
+    end
+    for _, id in ipairs(space_ids) do
+      draw_space(id, icons[id], id == focused)
+    end
+  end)
+end
+
 local function update_all_spaces()
   sbar.exec("aerospace list-workspaces --focused", function(focused)
-    focused = focused:match("^%s*(.-)%s*$")
-    for _, id in ipairs(space_ids) do
-      update_space(id, focused)
-    end
+    update_spaces(focused:match("^%s*(.-)%s*$"))
   end)
 end
 
@@ -144,10 +131,7 @@ local space_observer = sbar.add("item", "space_observer", {
 })
 
 space_observer:subscribe("aerospace_workspace_change", function(env)
-  local focused = env.FOCUSED_WORKSPACE
-  for _, id in ipairs(space_ids) do
-    update_space(id, focused)
-  end
+  update_spaces(env.FOCUSED_WORKSPACE)
 end)
 
 space_observer:subscribe("front_app_switched", function(env)

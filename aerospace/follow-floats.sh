@@ -20,9 +20,12 @@ floating_apps=(
   "com.apple.systempreferences"
 )
 
-for app_id in "${floating_apps[@]}"; do
-  while read -r window_id; do
-    [ -n "$window_id" ] || continue
+# One query for every window. Asking once per app cost 11 aerospace calls on each switch.
+while IFS='|' read -r window_id workspace app_id; do
+  [ "$workspace" != "$current_workspace" ] || continue
+  for floating in "${floating_apps[@]}"; do
+    [ "$app_id" = "$floating" ] || continue
     /opt/homebrew/bin/aerospace move-node-to-workspace --window-id "$window_id" "$current_workspace" 2>/dev/null
-  done < <(/opt/homebrew/bin/aerospace list-windows --app-id "$app_id" --format '%{window-id}' 2>/dev/null)
-done
+    break
+  done
+done < <(/opt/homebrew/bin/aerospace list-windows --all --format '%{window-id}|%{workspace}|%{app-bundle-id}' 2>/dev/null)
