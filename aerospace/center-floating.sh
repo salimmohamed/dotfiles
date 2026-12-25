@@ -2,10 +2,7 @@
 # Auto-center floating windows that are off-screen (stuck in AeroSpace's hidden corner)
 # Called from on-focus-changed in aerospace.toml
 
-focused=$(aerospace list-windows --focused --json 2>/dev/null)
-[ -z "$focused" ] || [ "$focused" = "[]" ] && exit 0
-
-app_id=$(echo "$focused" | /usr/bin/python3 -c "import sys,json; print(json.load(sys.stdin)[0].get('app-name',''))" 2>/dev/null)
+app_id=$(aerospace list-windows --focused --format '%{app-name}' 2>/dev/null)
 [ -z "$app_id" ] && exit 0
 
 osascript -e "
